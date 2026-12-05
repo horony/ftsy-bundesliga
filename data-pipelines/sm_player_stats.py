@@ -309,9 +309,13 @@ for spieltag in fixture_ids_collection:
                 stats_data.append(int(player['fixture_id']))
                 stats_data.append(round_name)
                 stats_data.append(player['player_name'])
-                stats_data.append(int(stat['type_id']))
-                stats_data.append(stat['type']['code'])
-                stats_data.append(isNone(int(stat['data']['value']),0))
+
+                # exclusion of dictionary type_ids
+                if int(stat['type_id']) != 172863:
+                    stats_data.append(int(stat['type_id']))
+                    stats_data.append(stat['type']['code'])
+                    print(stat['data']['value'])
+                    stats_data.append(isNone(int(stat['data']['value']),0))
                 
                 stat_list.append(stats_data)
             
